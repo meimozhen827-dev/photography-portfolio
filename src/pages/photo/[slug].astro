@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+export async function getStaticPaths() {
+  const photos = await getCollection('photos');
+  return photos.map(photo => ({
+    params: { slug: photo.slug },
+    props: { photo },
+  }));
+}
+
+const { photo } = Astro.props;
+const { Content } = await photo.render();
+---
+
+<Layout title={`${photo.data.title} - Photography`}>
+  <article class="max-w-5xl mx-auto">
+    <div class="mb-12">
+      <Image 
+        src={photo.data.cover} 
+        alt={photo.data.alt || photo.data.title}
+        class="w-full h-auto object-contain bg-gray-50"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16">
+      <div class="col-span-1 md:col-span-2">
+        <h1 class="text-3xl font-light mb-6 tracking-wide">{photo.data.title}</h1>
+        <div class="prose prose-gray font-light text-gray-600 leading-relaxed">
+          <Content />
+        </div>
+      </div>
+      
+      <div class="col-span-1">
+        <div class="sticky top-10 border-l border-gray-200 pl-6">
+          <h3 class="text-xs uppercase tracking-widest text-gray-400 mb-6">Details</h3>
+          
+          <dl class="space-y-4 text-sm">
+            {photo.data.location && (
+              <div>
+                <dt class="text-gray-500 mb-1">Location</dt>
+                <dd class="text-gray-900">{photo.data.location}</dd>
+              </div>
+            )}
+            
+            <div>
+              <dt class="text-gray-500 mb-1">Date</dt>
+              <dd class="text-gray-900">
+                {photo.data.date.toLocaleDateString('zh-CN', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </dd>
+            </div>
+            
+            {photo.data.camera && (
+              <div>
+                <dt class="text-gray-500 mb-1">Camera</dt>
+                <dd class="text-gray-900">{photo.data.camera}</dd>
+              </div>
+            )}
+            
+            {photo.data.lens && (
+              <div>
+                <dt class="text-gray-500 mb-1">Lens</dt>
+                <dd class="text-gray-900">{photo.data.lens}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-24 text-center">
+      <a href="/" class="inline-block border-b border-gray-900 pb-1 text-sm uppercase tracking-widest hover:text-gray-500 hover:border-gray-500 transition-colors">
+        Back to Portfolio
+      </a>
+    </div>
+  </article>
+</Layout>

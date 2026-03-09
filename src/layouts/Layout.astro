@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="个人摄影作品集">
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col font-sans selection:bg-gray-200">
+    <header class="py-10 px-6 md:px-12 lg:px-24">
+      <nav class="flex justify-between items-center max-w-7xl mx-auto">
+        <a href="/" class="text-xl font-bold tracking-widest uppercase hover:opacity-70 transition-opacity">
+          Photography
+        </a>
+        <div class="space-x-6 text-sm text-gray-500 uppercase tracking-wide">
+          <a href="/" class="hover:text-gray-900 transition-colors">Portfolio</a>
+          <a href="/about" class="hover:text-gray-900 transition-colors">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-24 py-8">
+      <slot />
+    </main>
+
+    <footer class="py-10 text-center text-xs text-gray-400 mt-12">
+      <p>&copy; {new Date().getFullYear()} Photography Portfolio. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

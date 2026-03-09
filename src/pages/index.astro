@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const photos = await getCollection('photos');
+// Sort photos by date descending
+photos.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Photography Portfolio">
+  <div class="space-y-32">
+    {photos.map(photo => (
+      <article class="flex flex-col items-center">
+        <a href={`/photo/${photo.slug}`} class="group block w-full">
+          <div class="relative w-full overflow-hidden bg-gray-50">
+            <Image 
+              src={photo.data.cover} 
+              alt={photo.data.alt || photo.data.title}
+              class="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-700 ease-in-out"
+              width={1600}
+            />
+          </div>
+        </a>
+        <div class="mt-6 text-center">
+          <h2 class="text-lg font-medium tracking-wide">{photo.data.title}</h2>
+          {photo.data.location && (
+            <p class="text-sm text-gray-500 mt-2 uppercase tracking-widest">{photo.data.location}</p>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
